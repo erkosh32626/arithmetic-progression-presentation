@@ -1,0 +1,10 @@
+{
+  "name": "arithmetic-progression-presentation",
+  "version": "1.0.0",
+  "description": "Интерактивная веб-презентация по теме Арифметическая прогрессия и сумма первых n членов (Алгебра, 9 класс, Часть 1)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
