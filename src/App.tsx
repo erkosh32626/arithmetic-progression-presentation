@@ -22,8 +22,7 @@ import {
   Slide11Example2,
   Slide12Example3,
   Slide13FormulaAtlas,
-  Slide14ExamRoadmap,
-  Slide15Finale,
+  Slide14Finale,
 } from './slides/PracticeAndExamSlides';
 
 const SLIDE_TITLES: string[] = [
@@ -40,12 +39,11 @@ const SLIDE_TITLES: string[] = [
   '5. Пример 2 (у доски)',
   '5. Пример 3 (жизненная задача)',
   'Все формулы темы',
-  'Как отвечать на экзамене',
-  'Итоги и вопросы',
+  'Итоги',
 ];
 
 export const App: React.FC = () => {
-  const totalSlides = SLIDE_TITLES.length; // 15 slides -> 14 unique transitions!
+  const totalSlides = SLIDE_TITLES.length; // 14 slides -> 13 unique transitions
   const [slideIndex, setSlideIndex] = useState<number>(0);
   const [transitionSeq, setTransitionSeq] = useState<number>(0);
   const [halfWidth, setHalfWidth] = useState<number>(() =>
@@ -78,11 +76,12 @@ export const App: React.FC = () => {
       if (clamped === slideIndex || isAnimatingRef.current) return;
 
       const direction: 1 | -1 = clamped > slideIndex ? 1 : -1;
-      // Pair index: (0<->1 => 0, 1<->2 => 1, ..., 13<->14 => 13)
-      const pairIdx =
+      // Pair index: (0<->1 => 0, ..., 11<->12 => 11, 12<->13 => 13 Cinematic Zoom)
+      const rawPair =
         Math.abs(clamped - slideIndex) === 1
           ? Math.min(clamped, slideIndex)
-          : Math.min(13, Math.max(0, direction > 0 ? clamped - 1 : slideIndex - 1));
+          : Math.min(12, Math.max(0, direction > 0 ? clamped - 1 : slideIndex - 1));
+      const pairIdx = rawPair === 12 ? 13 : rawPair;
 
       const durMs = (TRANSITION_META[pairIdx]?.duration ?? 0.95) * 1000;
       isAnimatingRef.current = true;
@@ -198,17 +197,10 @@ export const App: React.FC = () => {
       case 12:
         return <Slide13FormulaAtlas />;
       case 13:
-        return <Slide14ExamRoadmap />;
-      case 14:
       default:
-        return <Slide15Finale onGoToSlide={navigateTo} />;
+        return <Slide14Finale onGoToSlide={navigateTo} />;
     }
   };
-
-  const activeTransitionLabel =
-    slideIndex < totalSlides - 1
-      ? `Далее: ${TRANSITION_META[slideIndex].name}`
-      : TRANSITION_META[13].name;
 
   return (
     <div
@@ -222,7 +214,7 @@ export const App: React.FC = () => {
         currentSlide={slideIndex}
         totalSlides={totalSlides}
         slideShortTitle={SLIDE_TITLES[slideIndex]}
-        transitionLabel={activeTransitionLabel}
+        authorName="Асқар Еркебұлан"
         onPrev={handlePrev}
         onNext={handleNext}
         onSelectSlide={navigateTo}

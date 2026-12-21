@@ -6,14 +6,14 @@ import {
   Maximize2,
   Minimize2,
   Wifi,
-  Sparkles,
+  User,
 } from 'lucide-react';
 
 interface ChromeShellProps {
   currentSlide: number;
   totalSlides: number;
   slideShortTitle: string;
-  transitionLabel: string;
+  authorName: string;
   onPrev: () => void;
   onNext: () => void;
   onSelectSlide: (idx: number) => void;
@@ -25,7 +25,7 @@ export const ChromeShell: React.FC<ChromeShellProps> = ({
   currentSlide,
   totalSlides,
   slideShortTitle,
-  transitionLabel,
+  authorName,
   onPrev,
   onNext,
   onSelectSlide,
@@ -220,10 +220,10 @@ export const ChromeShell: React.FC<ChromeShellProps> = ({
             <ChevronRight className="h-4 w-4" strokeWidth={2.6} />
           </button>
 
-          {/* Current Transition Indicator Badge (desktop) */}
-          <div className="hidden lg:flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-2.5 py-1 text-[11px] font-semibold text-violet-200/90">
-            <Sparkles className="h-3 w-3 text-fuchsia-300" />
-            <span>{transitionLabel}</span>
+          {/* Author Badge (desktop) */}
+          <div className="hidden lg:flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[11px] font-semibold text-violet-200/95">
+            <User className="h-3 w-3 text-fuchsia-300" />
+            <span>{authorName}</span>
           </div>
 
           <div className="h-4 w-px bg-white/15" />

@@ -26,7 +26,6 @@ import {
   BentoCard,
   ClayButton,
   Floating3DEmblem,
-  IMessageBubble,
 } from '../components/BentoCard';
 import {
   AnimatedText,
@@ -46,7 +45,7 @@ export const Slide01Hero: React.FC<{ onStart: () => void; onJumpToExamples: () =
     <div className="flex flex-col gap-5 lg:col-span-7">
       <div className="inline-flex w-fit items-center gap-2 rounded-full border border-violet-300/30 bg-violet-500/15 px-4 py-1.5 text-xs font-bold tracking-widest text-violet-200 uppercase">
         <Sparkles className="h-3.5 w-3.5 text-fuchsia-300" />
-        <span>Алгебра • Экзаменационная защита</span>
+        <span>Алгебра • 9 класс • Выполнил: Асқар Еркебұлан</span>
       </div>
 
       <div>
@@ -75,7 +74,7 @@ export const Slide01Hero: React.FC<{ onStart: () => void; onJumpToExamples: () =
 
       <div className="flex flex-wrap items-center gap-3.5 pt-1">
         <ClayButton onClick={onStart}>
-          <span>Начать защиту</span>
+          <span>Начать презентацию</span>
           <ArrowRight className="h-4 w-4" />
         </ClayButton>
         <button
@@ -125,12 +124,12 @@ export const Slide01Hero: React.FC<{ onStart: () => void; onJumpToExamples: () =
       <StaggerItem>
         <BentoCard variant="amber" className="p-5">
           <div className="text-xs font-bold tracking-wider text-amber-200 uppercase">
-            Структура ответа
+            Основные разделы
           </div>
           <div className="font-display mt-1.5 text-3xl font-black text-white md:text-4xl">
-            <CountUp end={6} duration={1.1} suffix=" этапов" />
+            <CountUp end={5} duration={1.1} suffix=" блоков" />
           </div>
-          <div className="mt-1 text-xs text-amber-100/80">От определения до 3 задач</div>
+          <div className="mt-1 text-xs text-amber-100/80">Теория, формулы и 3 задачи</div>
         </BentoCard>
       </StaggerItem>
     </StaggerGroup>
@@ -205,24 +204,24 @@ export const Slide02Definition: React.FC = () => {
         </BentoCard>
 
         <div className="flex flex-col justify-between gap-5 lg:col-span-5">
-          <BentoCard variant="highlight" className="p-6 md:p-7">
-            <div className="text-xs font-bold tracking-wider text-violet-200 uppercase">
-              Рекуррентная запись
+          <BentoCard variant="highlight" className="flex h-full flex-col justify-between p-6 md:p-7">
+            <div>
+              <div className="text-xs font-bold tracking-wider text-violet-200 uppercase">
+                Рекуррентная запись
+              </div>
+              <div className="font-display my-5 text-4xl font-black tracking-tight text-white md:text-5xl">
+                a<sub className="text-2xl text-violet-200">n+1</sub> = a
+                <sub className="text-2xl text-violet-200">n</sub> +{' '}
+                <span className="text-fuchsia-300">d</span>
+              </div>
+              <p className="text-sm leading-relaxed text-white/85 md:text-base">
+                Зная текущий член <strong>aₙ</strong> и постоянное число <strong>d</strong>, мы всегда можем получить следующий член <strong>aₙ₊₁</strong>.
+              </p>
             </div>
-            <div className="font-display my-4 text-4xl font-black tracking-tight text-white md:text-5xl">
-              a<sub className="text-2xl text-violet-200">n+1</sub> = a
-              <sub className="text-2xl text-violet-200">n</sub> +{' '}
-              <span className="text-fuchsia-300">d</span>
+            <div className="mt-5 rounded-2xl border border-white/15 bg-black/20 px-4 py-3 text-sm text-white/85">
+              Постоянство шага <strong className="text-fuchsia-300">d</strong> на каждом переходе — главный признак арифметической прогрессии.
             </div>
-            <p className="text-sm leading-relaxed text-white/85 md:text-base">
-              Зная текущий член <strong>aₙ</strong> и постоянное число <strong>d</strong>, мы всегда можем получить следующий член <strong>aₙ₊₁</strong>.
-            </p>
           </BentoCard>
-
-          <IMessageBubble sender="Ключевой акцент на защите">
-            Обязательно подчеркните слова <strong>«начиная со второго»</strong> и{' '}
-            <strong>«с одним и тем же числом d»</strong> — именно постоянство шага делает последовательность арифметической прогрессией.
-          </IMessageBubble>
         </div>
       </div>
     </div>
@@ -808,7 +807,7 @@ export const Slide08Derivation: React.FC = () => {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <span className="text-xs font-bold tracking-widest text-amber-300 uppercase">
-            Раздел 04 • Обязательное доказательство для экзамена
+            Раздел 04 • Доказательство формулы
           </span>
           <AnimatedText
             as="h2"
@@ -848,23 +847,23 @@ export const Slide08Derivation: React.FC = () => {
         </div>
 
         <div className="flex flex-col justify-between gap-4 lg:col-span-4">
-          <BentoCard variant="amber" className="p-5">
-            <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-amber-200 uppercase">
-              <Lightbulb className="h-4 w-4" />
-              <span>Почему все пары равны?</span>
+          <BentoCard variant="amber" className="flex h-full flex-col justify-between p-6">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-amber-200 uppercase">
+                <Lightbulb className="h-4 w-4" />
+                <span>Почему все пары равны?</span>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-white/95 md:text-base">
+                Во втором столбце <strong>a₂ = a₁ + d</strong>, а{' '}
+                <strong>aₙ₋₁ = aₙ &minus; d</strong>. При сложении <strong>+d</strong> и{' '}
+                <strong>&minus;d</strong> взаимно уничтожаются, снова давая{' '}
+                <strong className="text-amber-200">a₁ + aₙ</strong>!
+              </p>
             </div>
-            <p className="mt-2.5 text-sm leading-relaxed text-white/90">
-              Во втором столбце <strong>a₂ = a₁ + d</strong>, а{' '}
-              <strong>aₙ₋₁ = aₙ &minus; d</strong>. При сложении <strong>+d</strong> и{' '}
-              <strong>&minus;d</strong> взаимно уничтожаются, снова давая{' '}
-              <strong className="text-amber-200">a₁ + aₙ</strong>!
-            </p>
+            <div className="mt-5 rounded-2xl border border-amber-200/25 bg-black/25 px-4 py-3.5 text-center font-display text-sm font-extrabold text-amber-100">
+              a₁ + aₙ = a₂ + aₙ₋₁ = … = const
+            </div>
           </BentoCard>
-
-          <IMessageBubble sender="Секрет высшего балла">
-            Обязательно покажите вывод формулы суммы на защите: это демонстрирует комиссии, что вы{' '}
-            <strong>понимаете тему</strong>, а не просто заучили готовую формулу.
-          </IMessageBubble>
         </div>
       </div>
     </div>

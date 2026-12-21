@@ -1,10 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Award,
-  BookOpen,
   Building2,
-  CheckCircle,
-  Download,
   PenTool,
   RotateCcw,
   Sliders,
@@ -22,7 +18,6 @@ import {
   BentoCard,
   ClayButton,
   Floating3DEmblem,
-  IMessageBubble,
 } from '../components/BentoCard';
 import {
   AnimatedText,
@@ -406,127 +401,9 @@ export const Slide13FormulaAtlas: React.FC = () => {
 };
 
 /* ============================================================================
-   SLIDE 14: КАК ОТВЕЧАТЬ НА ЭКЗАМЕНЕ (ИНТЕРАКТИВНАЯ БЛОК-СХЕМА + iMESSAGE)
+   SLIDE 14: ФИНАЛЬНЫЙ СЛАЙД (ЗАКЛЮЧЕНИЕ И БЫСТРЫЙ ПЕРЕХОД)
    ============================================================================ */
-const EXAM_FLOW_NODES = [
-  {
-    step: '01',
-    title: 'Определение',
-    formula: 'aₙ₊₁ = aₙ + d',
-    cue: 'Начните чётко: «Арифметическая прогрессия — это последовательность чисел, где каждый член, начиная со второго, равен предыдущему плюс одно и то же число d».',
-  },
-  {
-    step: '02',
-    title: 'Разность d',
-    formula: 'd = a₂ − a₁',
-    cue: 'Поясните знак разности: при d > 0 прогрессия возрастает, при d < 0 — убывает, при d = 0 — все члены равны.',
-  },
-  {
-    step: '03',
-    title: 'Формула n-го члена',
-    formula: 'aₙ = a₁ + (n − 1)·d',
-    cue: 'Объясните смысл скобки (n − 1): от первого члена до n-го нужно сделать ровно (n − 1) шагов величиной d.',
-  },
-  {
-    step: '04',
-    title: 'Свойство',
-    formula: 'aₙ = (aₙ₋₁ + aₙ₊₁) / 2',
-    cue: 'Сформулируйте характеристическое свойство: каждый член (со второго) равен среднему арифметическому двух соседних.',
-  },
-  {
-    step: '05',
-    title: 'Сумма с выводом',
-    formula: 'Sₙ = (a₁ + aₙ)·n / 2',
-    cue: 'Обязательно запишите сумму дважды — в прямом и обратном порядке — и покажите, что 2Sₙ = (a₁ + aₙ)·n, приведя пример Гаусса (50 пар по 101 = 5050).',
-  },
-  {
-    step: '06',
-    title: 'Примеры у доски',
-    formula: 'Примеры 1, 2, 3',
-    cue: 'Решите у доски три задачи от базовой к жизненной (места в зале), комментируя вслух каждую подстановку в формулу.',
-  },
-];
-
-export const Slide14ExamRoadmap: React.FC = () => {
-  const [selectedNode, setSelectedNode] = useState<number>(4);
-  const current = EXAM_FLOW_NODES[selectedNode];
-
-  return (
-    <div className="flex flex-col gap-5">
-      <div>
-        <span className="text-xs font-bold tracking-widest text-amber-300 uppercase">
-          Стратегия идеальной защиты • Алгоритм выступления
-        </span>
-        <AnimatedText
-          as="h2"
-          mode="reveal"
-          text="Как отвечать на экзамене"
-          className="font-display mt-1 text-3xl font-black text-white md:text-4xl"
-        />
-      </div>
-
-      {/* Интерактивные басылатын блок-схема түйіндері */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {EXAM_FLOW_NODES.map((node, idx) => {
-          const active = idx === selectedNode;
-          return (
-            <BentoCard
-              key={node.step}
-              variant={active ? 'highlight' : 'panel'}
-              onClick={() => setSelectedNode(idx)}
-              className={`p-4 transition ${active ? 'ring-2 ring-white/80' : 'opacity-85 hover:opacity-100'}`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-display text-xs font-black text-violet-300">
-                  ШАГ {node.step}
-                </span>
-                <CheckCircle
-                  className={`h-4 w-4 ${active ? 'text-emerald-300' : 'text-white/25'}`}
-                />
-              </div>
-              <div className="font-display mt-2 text-base font-extrabold text-white leading-snug">
-                {node.title}
-              </div>
-              <div className="mt-1.5 text-xs font-semibold text-violet-200/85">{node.formula}</div>
-            </BentoCard>
-          );
-        })}
-      </div>
-
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <IMessageBubble
-            key={selectedNode}
-            sender={`Речевая подсказка • Этап ${current.step}: ${current.title}`}
-            className="h-full"
-          >
-            {current.cue}
-          </IMessageBubble>
-        </div>
-
-        <BentoCard variant="amber" className="p-5 lg:col-span-5">
-          <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-amber-200 uppercase">
-            <Award className="h-4 w-4" />
-            <span>Главное правило ответа</span>
-          </div>
-          <p className="mt-2 text-sm leading-relaxed text-white/95 md:text-[15px]">
-            Идите строго по порядку:{' '}
-            <strong>
-              определение &rarr; разность &rarr; формула n-го члена &rarr; свойство &rarr; сумма с
-              выводом &rarr; примеры
-            </strong>
-            . Вывод формулы суммы сразу показывает комиссии глубокое понимание темы!
-          </p>
-        </BentoCard>
-      </div>
-    </div>
-  );
-};
-
-/* ============================================================================
-   SLIDE 15: ФИНАЛЬНЫЙ СЛАЙД (ЗАКЛЮЧЕНИЕ И БЫСТРЫЙ ПЕРЕХОД)
-   ============================================================================ */
-export const Slide15Finale: React.FC<{ onGoToSlide: (idx: number) => void }> = ({
+export const Slide14Finale: React.FC<{ onGoToSlide: (idx: number) => void }> = ({
   onGoToSlide,
 }) => (
   <div className="flex flex-col items-center justify-center gap-6 text-center">
@@ -534,7 +411,7 @@ export const Slide15Finale: React.FC<{ onGoToSlide: (idx: number) => void }> = (
 
     <div className="space-y-3">
       <span className="inline-block rounded-full border border-emerald-300/35 bg-emerald-500/15 px-4 py-1.5 text-xs font-bold tracking-widest text-emerald-200 uppercase">
-        Доклад завершён • Готов к вопросам комиссии
+        Алгебра • Выполнил: Асқар Еркебұлан
       </span>
       <AnimatedText
         as="h2"
@@ -551,7 +428,7 @@ export const Slide15Finale: React.FC<{ onGoToSlide: (idx: number) => void }> = (
       />
     </div>
 
-    {/* Быстрый возврат к любому разделу во время вопросов комиссии */}
+    {/* Быстрый возврат к любому разделу */}
     <div className="flex flex-wrap items-center justify-center gap-2.5 max-w-3xl">
       <button
         type="button"
@@ -602,15 +479,6 @@ export const Slide15Finale: React.FC<{ onGoToSlide: (idx: number) => void }> = (
         <RotateCcw className="h-4 w-4" />
         <span>В начало презентации</span>
       </ClayButton>
-
-      <a
-        href="/download/guide.docx"
-        download="Арифметическая_прогрессия_Сессия_Речь_и_Конспект.docx"
-        className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 font-display text-sm font-bold text-white transition hover:bg-white/20"
-      >
-        <Download className="h-4 w-4 text-violet-300" />
-        <span>Конспект речи (.docx)</span>
-      </a>
     </div>
   </div>
 );

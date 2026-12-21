@@ -104,7 +104,7 @@ interface IMessageBubbleProps {
 }
 
 export const IMessageBubble: React.FC<IMessageBubbleProps> = ({
-  sender = 'Совет к экзамену',
+  sender = 'Заметка',
   children,
   className = '',
 }) => (
