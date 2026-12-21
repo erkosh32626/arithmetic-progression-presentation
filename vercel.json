@@ -1,5 +1,4 @@
 {
-  "cleanUrls": true,
   "headers": [
     {
       "source": "/download/guide.docx",
@@ -11,19 +10,6 @@
         {
           "key": "Content-Disposition",
           "value": "attachment; filename=\"Arifmeticheskaya_progressiya_Sessiya.docx\""
-        }
-      ]
-    },
-    {
-      "source": "/download/presentation.html",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/html; charset=utf-8"
-        },
-        {
-          "key": "Content-Disposition",
-          "value": "attachment; filename=\"Prezentaciya_Arifmeticheskaya_progressiya.html\""
         }
       ]
     }

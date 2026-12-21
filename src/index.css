@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Montserrat Variable", "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-sans: "Golos Text Variable", "Golos Text", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --font-display: "Montserrat Variable", "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-sans: "Golos Text Variable", "Golos Text", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: #ffffff;
+  background: linear-gradient(135deg, #241b4d 0%, #2f2364 52%, #3b2d7a 100%);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   3D SATIN CLAYMORPHISM WATERFALL SYMBOLS (NO BOXES / NO CIRCLES)
+   ========================================================================== */
+@keyframes waterfallDrop {
+  0% {
+    transform: translate3d(0, -16vh, 0) rotate(-8deg);
+  }
+  50% {
+    transform: translate3d(10px, 48vh, 0) rotate(6deg);
+  }
+  100% {
+    transform: translate3d(-6px, 114vh, 0) rotate(-8deg);
+  }
+}
+
+/* Volumetric 3D clay color cycles (6-12s) with multi-layered satin bevel extrusion */
+@keyframes satinClayCycleA {
+  0%,
+  100% {
+    color: #c4b5fd;
+    text-shadow:
+      0 1px 0 #ddd6fe,
+      0 2px 0 #a78bfa,
+      0 3px 0 #7c3aed,
+      0 4px 0 #5b21b6,
+      0 6px 12px rgba(15, 10, 40, 0.55),
+      0 0 22px rgba(167, 139, 250, 0.35);
+  }
+  33% {
+    color: #f0abfc;
+    text-shadow:
+      0 1px 0 #fae8ff,
+      0 2px 0 #e879f9,
+      0 3px 0 #c026d3,
+      0 4px 0 #86198f,
+      0 6px 12px rgba(15, 10, 40, 0.55),
+      0 0 22px rgba(232, 121, 249, 0.35);
+  }
+  66% {
+    color: #7dd3fc;
+    text-shadow:
+      0 1px 0 #e0f2fe,
+      0 2px 0 #38bdf8,
+      0 3px 0 #0284c7,
+      0 4px 0 #075985,
+      0 6px 12px rgba(15, 10, 40, 0.55),
+      0 0 22px rgba(56, 189, 248, 0.35);
+  }
+}
+
+@keyframes satinClayCycleB {
+  0%,
+  100% {
+    color: #6ee7b7;
+    text-shadow:
+      0 1px 0 #d1fae5,
+      0 2px 0 #34d399,
+      0 3px 0 #059669,
+      0 4px 0 #065f46,
+      0 6px 12px rgba(15, 10, 40, 0.55),
+      0 0 22px rgba(52, 211, 153, 0.34);
+  }
+  50% {
+    color: #a5b4fc;
+    text-shadow:
+      0 1px 0 #e0e7ff,
+      0 2px 0 #818cf8,
+      0 3px 0 #4f46e5,
+      0 4px 0 #3730a3,
+      0 6px 12px rgba(15, 10, 40, 0.55),
+      0 0 22px rgba(129, 140, 248, 0.36);
+  }
+}
+
+@keyframes satinClayCycleC {
+  0%,
+  100% {
+    color: #fcd34d;
+    text-shadow:
+      0 1px 0 #fef3c7,
+      0 2px 0 #fbbf24,
+      0 3px 0 #d97706,
+      0 4px 0 #92400e,
+      0 6px 12px rgba(15, 10, 40, 0.55),
+      0 0 22px rgba(251, 191, 36, 0.34);
+  }
+  50% {
+    color: #d8b4fe;
+    text-shadow:
+      0 1px 0 #f3e8ff,
+      0 2px 0 #c084fc,
+      0 3px 0 #9333ea,
+      0 4px 0 #6b21a8,
+      0 6px 12px rgba(15, 10, 40, 0.55),
+      0 0 22px rgba(192, 132, 252, 0.36);
+  }
+}
+
+.waterfall-glyph {
+  font-family: var(--font-display);
+  font-weight: 850;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   SATIN CLAYMORPHISM / iOS GLASSMORPHISM BENTO CARDS (4 ACCENT VARIANTS)
+   ========================================================================== */
+.bento-card {
+  position: relative;
+  border-radius: 28px;
+  backdrop-filter: blur(36px) saturate(145%);
+  -webkit-backdrop-filter: blur(36px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: box-shadow 0.28s ease, border-color 0.28s ease;
+  will-change: transform;
+}
+
+/* 1. panel — Standard Satin Glass */
+.bento-card--panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(167, 139, 250, 0.08) 52%,
+    rgba(30, 22, 72, 0.42) 100%
+  );
+  box-shadow:
+    0 22px 48px -12px rgba(10, 6, 30, 0.62),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -10px 24px rgba(99, 102, 241, 0.12);
+}
+
+/* 2. highlight — Violet / Fuchsia Satin Accent */
+.bento-card--highlight {
+  background: linear-gradient(
+    145deg,
+    rgba(168, 85, 247, 0.30) 0%,
+    rgba(124, 58, 237, 0.22) 50%,
+    rgba(59, 29, 138, 0.50) 100%
+  );
+  border-color: rgba(216, 180, 254, 0.36);
+  box-shadow:
+    0 24px 52px -12px rgba(88, 28, 135, 0.58),
+    0 0 32px rgba(168, 85, 247, 0.18),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.48),
+    inset 0 -12px 26px rgba(139, 92, 246, 0.24);
+}
+
+/* 3. emerald — Emerald Satin Accent */
+.bento-card--emerald {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 185, 129, 0.25) 0%,
+    rgba(5, 150, 105, 0.16) 52%,
+    rgba(20, 48, 66, 0.48) 100%
+  );
+  border-color: rgba(110, 231, 183, 0.34);
+  box-shadow:
+    0 24px 48px -12px rgba(6, 78, 59, 0.52),
+    0 0 28px rgba(16, 185, 129, 0.15),
+    inset 0 1.5px 1.5px rgba(209, 250, 229, 0.44),
+    inset 0 -12px 24px rgba(16, 185, 129, 0.18);
+}
+
+/* 4. amber — Amber Satin Accent */
+.bento-card--amber {
+  background: linear-gradient(
+    145deg,
+    rgba(245, 158, 11, 0.25) 0%,
+    rgba(217, 119, 6, 0.16) 52%,
+    rgba(64, 34, 48, 0.48) 100%
+  );
+  border-color: rgba(252, 211, 77, 0.35);
+  box-shadow:
+    0 24px 48px -12px rgba(120, 53, 15, 0.50),
+    0 0 28px rgba(245, 158, 11, 0.15),
+    inset 0 1.5px 1.5px rgba(254, 243, 199, 0.44),
+    inset 0 -12px 24px rgba(245, 158, 11, 0.18);
+}
+
+/* Mouse-following Spotlight Border Ring using mask-composite: exclude */
+.bento-spotlight-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 28px;
+  padding: 1.6px;
+  pointer-events: none;
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(216, 180, 254, 0.65) 32%,
+    rgba(56, 189, 248, 0.28) 58%,
+    transparent 80%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* ==========================================================================
+   GLOSSY VIOLET CLAY CTA BUTTON (#9C7BFF -> #653EE0)
+   ========================================================================== */
+.clay-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(180deg, #9c7bff 0%, #653ee0 100%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 12px 28px -4px rgba(101, 62, 224, 0.65),
+    0 0 22px rgba(156, 123, 255, 0.42),
+    inset 0 2px 3px rgba(255, 255, 255, 0.52),
+    inset 0 -4px 8px rgba(46, 16, 101, 0.48);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.clay-cta-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 16px 34px -4px rgba(101, 62, 224, 0.8),
+    0 0 30px rgba(192, 132, 252, 0.6),
+    inset 0 2px 4px rgba(255, 255, 255, 0.65),
+    inset 0 -4px 8px rgba(46, 16, 101, 0.48);
+}
+
+.clay-cta-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* ==========================================================================
+   iMESSAGE STYLE SPEECH BUBBLE
+   ========================================================================== */
+.imessage-bubble {
+  position: relative;
+  border-radius: 22px 22px 22px 6px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.92) 0%, rgba(109, 40, 217, 0.92) 55%, rgba(79, 70, 229, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 14px 30px -8px rgba(30, 15, 70, 0.65),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.45);
+}
+
+/* ==========================================================================
+   WHITEBOARD GLASS GRID PATTERN FOR LIVE BRUSH SOLUTIONS
+   ========================================================================== */
+.whiteboard-surface {
+  background-color: rgba(15, 11, 36, 0.56);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.1px, transparent 1.1px);
+  background-size: 24px 24px;
+  box-shadow:
+    inset 0 2px 14px rgba(5, 3, 18, 0.65),
+    0 12px 32px rgba(10, 6, 30, 0.45);
+}
